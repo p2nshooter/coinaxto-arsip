@@ -1,5 +1,8 @@
 # AXTO Coin (coinaxto) — aturan & alamat. Baca sebelum mengubah apa pun soal koin.
 
+> **8 Des 2026: aturan sementara yang baru ada di `ATURAN-SEMENTARA.md`** (presale lewat wallet & axto.dev saja, penjualan
+> OpenSea dibatalkan). Isi di bawah adalah aturan kontrak voucher lama, tetap berlaku bagi pembeli lama.
+
 Pemilik, 1–2 Des 2026: „coinaxto jgn di kaitkan ke cf dan axto.io, biarkan smart contract yg bermain“ · „Koin axto tidak
 bisa di pakai untuk beli NFT di opensea tp coinaxto wajib bisa di beli dengan coin apapun yg di dukung opensea … gas d
 tanggung pembeli“ · „Klo pembeli menjual lagi coinaxto sebelum dex, maka yg di Terima pembeli 50% dari yg di bayarkan …
