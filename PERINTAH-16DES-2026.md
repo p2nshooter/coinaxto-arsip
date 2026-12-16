@@ -114,3 +114,32 @@ sah bila dikirim pembuat listing).
 AI tidak memegang kunci wallet Treasury, Liquidity, Revenue maupun Burn: langkah 2–5 ditandatangani pemilik dari halaman
 tanda tangan sekali klik (parameter tetap, sudah diuji di salinan rantai Base) atau lewat secret di repo privat `coinaxto`
 bila pemilik memasangnya sendiri.
+
+## 8. Pesan lanjutan pemilik 16 Des 2026 (apa adanya) dan temuan
+
+> Tolong bantu bikin logika smart kontraknya agar harga Coin axto cepat naik, cara tambah supply nya dll, tp tahan di owner
+> 50% dari supply
+
+> @AXTO_COIN_ADDRESS_.txt Kenapa segala ada nowpayment,,, ini file address axto coin
+
+(Lampiran kedua = berkas alamat yang sama persis dengan `AXTO_COIN_ADDRESS_16DES.txt`, diperiksa byte demi byte.)
+
+Rancangan jawaban pesan pertama: `TOKENOMIKA-AXTO.md`.
+
+**Asal NOWPayments.** Rancangan lama 23 Nov 2026 atas perintah pemilik waktu itu („Pembelian dan Penjualan axto coin seluruh full
+otomatis melalui nowpayments“). Sejak 24 Nov gerbang itu dimatikan; sejak 8 Des transaksi koin hanya lewat wallet & axto.dev;
+sejak 16 Des semua pembayaran koin on-chain ke alamat di berkas pemilik. Sisa yang ditemukan 16 Des:
+- komentar di kode sumber kontrak token AXTO yang sudah terbit 25 Nov (`AxtoToken.sol`, terverifikasi Sourcify „exact match“
+  — terlihat publik di BaseScan/Sourcify): „Presale dijual axto.io lewat NOWPayments“. Komentar tidak berpengaruh pada cara
+  kerja kontrak; kontrak tidak punya fungsi NOWPayments. Kode kontrak yang sudah terbit tidak bisa diubah — hanya hilang bila
+  diterbitkan kontrak token baru (lihat `TOKENOMIKA-AXTO.md` §4);
+- modul lama `koin-axto/worker/src/coin.js`, `stake.js`, `worker/public/coin.js` di repo privat `coinaxto` (salinan bahan
+  dari repo axto 7 Des, tidak lengkap, tidak pernah dijalankan dari `coinaxto`) — dihapus 16 Des.
+Situs live (axto.io, axto.dev) diperiksa 16 Des: tidak ada NOWPayments, staking, maupun hadiah BTC.
+
+**GitHub menahan Actions di repo privat.** Sejak 9 Des 2026 setiap workflow di `coinaxto` (privat) gagal sebelum mulai:
+„The job was not started because recent account payments have failed or your spending limit needs to be increased“
+(run `koin-batal-opensea.yml` 16 Des: uji simulasi pun tidak berjalan; deploy `axto-vault` 9 Des sama). Repo publik tidak
+terdampak. Akibatnya jalur „secret di repo privat“ (rute A) mati sampai tagihan akun GitHub dibereskan pemilik — AI tidak
+membayar apa pun dan tidak menyarankan layanan berbayar. Jalur yang tersisa: pemilik menandatangani sendiri (rute B: halaman
+tanda tangan / OpenSea / aplikasi wallet).
