@@ -247,3 +247,23 @@ kunci privat maupun frasa pemulihan**, hanya nama secret dan frasa uji standar. 
 dan alamat uji. Riwayat lama masih memuat 4 alamat wallet (Treasury, wallet gas toko, MetaMask pemilik, alamat bakar) dan modul
 lama — riwayat di GitHub tidak bisa dibersihkan tuntas (ref PR menyimpan commit lama); hanya visibilitas privat yang
 menyembunyikannya.
+
+## 12. Pesan pemilik 17 Des 2026 (apa adanya) — izin gas seluruh proyek, semua digabung ke repo axto
+
+> Sy izinkan anda mengambjlngas fee untuk seluruh project ini, silahkan ambil seperlunya agar axto jg cepet muncul semua
+> adress nya, tidak perlu izin lg, yg penting cari yg hemat gas fee, hitung semua saldo gas yg ada, tp pastikan semua project
+> ini gas nya cukup dan bisa lounching hari ini semua cabangnya beserta smart contract dan addressnya
+
+> Gabung di axto aja semuanya termasuk web cabang
+
+> Repo axto yg penting jgn ada rahasia bocor
+
+Tafsiran kerja:
+- Izin gas tanpa syarat tambahan untuk seluruh proyek (koin, situs cabang, kontraknya); cari jalan paling hemat, hitung semua
+  saldo dompet gas, pastikan cukup, terbitkan hari ini. Penandatangan hanya kunci yang sudah ada di secret (`coinaxto`: wallet
+  gas toko). Dompet lain tetap ditandatangani pemiliknya.
+- axto.dev dan semua situs cabang dibangun & diterbitkan dari repo `axto` (publik) di akun Cloudflare axto; `axtodev` berhenti
+  deploy (tinggal cek bangun). Kontrak koin, worker koin dan kunci gas tetap di `coinaxto` selama secret kunci gas hanya ada
+  di sana — bila pemilik memasang kunci yang sama di repo `axto`, penerbitan kontrak ikut pindah.
+- Repo `axto` publik: tidak ada kunci, alamat wallet, pembagian dana, nama brankas, maupun catatan bisnis. Alamat kontrak
+  boleh tampil.
