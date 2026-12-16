@@ -267,3 +267,32 @@ Tafsiran kerja:
   di sana — bila pemilik memasang kunci yang sama di repo `axto`, penerbitan kontrak ikut pindah.
 - Repo `axto` publik: tidak ada kunci, alamat wallet, pembagian dana, nama brankas, maupun catatan bisnis. Alamat kontrak
   boleh tampil.
+
+## 13. Pesan pemilik 17 Des 2026 (apa adanya) — AXTO Wallet, secret Cloudflare, saldo Treasury
+
+(Lampiran: tangkapan layar tiga secret `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_KEY`, `CLOUDFLARE_EMAIL`; rancangan
+`wallet-axto/AXTO_Wallet-mockup-pemilik.pdf` — 4 layar: sambutan, beranda, kirim, terima.)
+
+> Sudah sy input api key global cf, id & emailnya...
+> Sy cek kok masih kosong di address treasury dan liquid. Gmn cara munculinya
+>
+> tolong bikin wallet nya dong kaya gitu, bikin app nya make apk/sdk, bisa di download di website resmi ny axto.dev ...
+> Tujuan pembuatan wallet supaya pembelian / swapping/transfer axto lebih mudah karena hanya muncul Coin axto dan pairing
+> nya, bertahap di rancang biar bisa menggunakan jaringan lainya... PAktifkan mampu membuat generate address dan secret key
+> nya
+> Kok g ada logonya Coin axto nya
+> Di wallet. G logonya, tolong bikin wallet Husus axto ya
+> Kerjakan
+
+Tafsiran kerja:
+- Secret Cloudflare global (akun axto baru) sudah diisi pemilik → axto.dev diterbitkan sekarang.
+- Diperiksa di rantai 17 Des: Treasury memegang 90.000.000 AXTO + posisi LP Uniswap #6938779 (0 ETH); wallet Liquidity
+  0 AXTO (10 jt masuk kolam, 40 jt sudah di Treasury) + 0,0016 ETH. Tampak "kosong" karena AXTO token baru: di MetaMask harus
+  diimpor manual (jaringan Base, alamat kontrak token), logo belum ada karena belum masuk daftar token (CoinGecko / Trust
+  Wallet / daftar Uniswap). Jalan cepat: tombol "Tambahkan AXTO ke MetaMask" (wallet_watchAsset + logo) di axto.dev, dan
+  AXTO Wallet sendiri yang selalu menampilkan logo.
+- AXTO Wallet: aplikasi Android (APK) non-kustodian khusus AXTO, mengikuti rancangan pemilik (latar biru tua, aksen emas):
+  buat wallet (frasa pemulihan 12 kata + alamat + kunci privat dibuat di HP), impor (frasa / kunci privat), kirim, terima
+  (QR), tukar USDC/ETH ↔ AXTO lewat kolam Uniswap v3, beli, riwayat, NFT; hanya AXTO dan pasangannya (USDC, ETH) yang tampil.
+  Jaringan Base dulu; daftar jaringan dirancang bertahap. Kunci tidak pernah meninggalkan HP. Kode di `coinaxto`
+  (`koin-axto/wallet/`), APK dibangun & ditandatangani di CI, unduhan di axto.dev.
