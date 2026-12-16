@@ -163,3 +163,60 @@ ditandatangani dari repo; pemilik membatalkan sendiri lewat OpenSea (atau memasa
 utama dibersihkan (PR #12, digabung): modul NOWPayments lama, skrip penerbitan voucher + metadata voucher (memuat alamat wallet)
 dihapus, alamat bank di uji kontrak diganti alamat uji; uji root 7/7 lulus; run deploy berikutnya sukses. Riwayat git lama
 tetap terlihat selama repo publik (tidak bisa dihapus tanpa menulis ulang riwayat). Saran: kembalikan `coinaxto` ke privat.
+
+## 9. Pesan pemilik 16–17 Des 2026 malam (apa adanya) dan hasil
+
+> GAS_WALLET_TOKO_PRIVATE_KEY sudah ada di secret
+
+> Itu bukan tagihan  GitHub, itu tagihan CF lama yg tampil d github. Lama amat si ngebatalin listing aja... Sy mau malem ini
+> listing ke dex, supply boleh di tambah, tp sy cuma punya saldo $10 usdc untuk masuk dex hari ini
+
+> Izin apalagi si, udah gw izinin
+
+> Until supply dan aturan yang terserah, yg penting harga cepet naik, dan sisain 50% di wallet treasury owner
+
+> Untuk supplynya terserah, yg penting Coin axto bisa cepet booming
+
+Dicatat: tagihan yang tampil di GitHub = tagihan Cloudflare akun lama (kata pemilik); tidak dibahas lagi.
+
+**Penjualan voucher dihentikan (16 Des, run `koin-pindah-voucher.yml` 49864324347, PR #13).** Seluruh 50.000.000 voucher
+AXTO dipindah dari wallet penjual (= wallet gas toko) ke Treasury (owner kontrak AXTO lama, dibaca di rantai). Akibatnya
+listing OpenSea tidak bisa diisi lagi dan `beli()` langsung di kontrak voucher tertutup (stok penjual 0). Gas
+0,000000341 ETH dari wallet gas. Diperiksa ulang di rantai: penjual 0, Treasury 50 jt. Pembatalan resmi Seaport tetap bisa
+menyusul bila `OPENSEA_API_KEY` dipasang di `coinaxto` (tidak wajib). Voucher tidak dibagi ke Liquidity: voucher bukan koin,
+dan alamat Liquidity tidak boleh ditulis di repo publik; Liquidity sudah memegang USDC untuk kolam.
+
+**Keputusan token (17 Des).** Kontrak AXTO lama (`0x94b1…46ac`) tidak bisa menambah suplai, perdagangannya belum pernah dibuka
+(`tradingEnabled = false`), tidak ada pemegang publik, dan kode sumbernya memuat komentar NOWPayments. Karena „supply boleh di
+tambah“ dan „aturan yang terserah“, diterbitkan kontrak AXTO BARU (`AxtoCoin`, `coinaxto` PR #14, squash f53fdd9):
+- suplai awal 100 jt: **50 jt (50 %) ke Treasury** (juga owner kontrak, dua langkah) · 50 jt ke wallet pembuat kolam →
+  10 jt masuk kolam DEX, 40 jt cadangan likuiditas (menambah kedalaman kolam kelak, tidak dijual ke pasar);
+- tambah suplai: owner mengumumkan di rantai, baru bisa dicetak 7 hari kemudian (siapa pun boleh menjalankan), **separuh
+  setiap tambahan otomatis ke Treasury** (bagian pemilik tetap 50 %), batas seumur kontrak 200 jt koin pernah dicetak, koin
+  dibakar tidak dicetak ulang, pengumuman bisa dibatalkan owner; melepas kepemilikan ditolak selama ada pengumuman;
+- tanpa pajak, blacklist, jeda, kunci perdagangan, cetak tersembunyi. Bisa dibakar pemegangnya. Kode diverifikasi Sourcify;
+- tidak ada kunci 10 tahun (usulan lama di `TOKENOMIKA-AXTO.md`): „sisain 50% di wallet treasury owner“ = koin tetap di wallet pemilik.
+
+**Kolam DEX.** Uniswap v3 Base, USDC/AXTO fee 1 %, rentang penuh, 10 jt AXTO + 10 USDC → 1 AXTO = $0,000001. Dibuat, diberi
+harga, dan diisi dalam satu transaksi (multicall, minimum 99 %). Dua jalur penandatangan:
+- A. pemilik memasang secret `LIQUIDITY_PRIVATE_KEY` di `coinaxto` → wallet Liquidity membuat kolam dari 10 USDC miliknya;
+  posisi LP + cadangan 40 jt tetap di wallet Liquidity; Treasury tepat 50 jt;
+- B. pemilik mengirim 10 USDC (jaringan Base) dari wallet Liquidity ke wallet gas toko → wallet gas membuat kolam; posisi LP +
+  cadangan 40 jt langsung diserahkan ke Treasury (tidak disimpan wallet otomatis); Treasury 90 jt (= 50 jt bagian tetap
+  pemilik + 40 jt cadangan), sama dengan berkas alamat pemilik („Treasury Wallet Menyimpan 90 juta AXTO“).
+Saran AI: jalur B (tidak ada kunci baru di GitHub; aset bernilai berakhir di Treasury yang kuncinya tidak pernah di CI).
+
+**Uji.** Uji kontrak 9/9 (anvil); uji root 12/12; salinan rantai Base lokal: jalur A dan B lulus, termasuk uji beli 1 USDC →
+900.819 AXTO (harga $0,00000100 → $0,00000121, +21 %) dan jual separuhnya → 0,513 USDC. Simulasi di GitHub dengan kunci
+asli di salinan rantai (run `koin-dex.yml` 49868626158): LULUS, log hanya memuat alamat kontrak. Biaya gas nyata seluruh
+peluncuran ±0,00006–0,00008 ETH (batas atas 0,00016 ETH); wallet gas memegang 0,00127 ETH. Jalankan sungguhan: workflow
+`koin-dex.yml`, input `uji` = 0.
+
+**Jujur soal „harga cepat naik“.** Tidak ada kontrak yang bisa menjamin harga naik; harga naik hanya bila ada pembeli. Yang
+dilakukan: kolam tipis (setiap $1 pembelian menaikkan harga ±21 %), peredaran kecil (10 % di kolam), bagian pemilik 50 %
+tidak dijual, tambah suplai diumumkan 7 hari dan dibatasi, tanpa pajak/blacklist (dipercaya pemindai DEX). Berikutnya:
+pemakaian AXTO untuk NFT situs cabang + bagian pembayaran untuk beli-kembali-lalu-bakar (kontrak marketplace, #89 lanjutan).
+Penjualan oleh pemegang juga menurunkan harga secepat itu.
+
+Menggantikan §6 („kontrak token tidak bisa mencetak koin baru“) dan tabel §7 (langkah 2–5 untuk token lama) — keduanya untuk
+kontrak lama yang ditinggalkan.
