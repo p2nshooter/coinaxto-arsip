@@ -154,3 +154,12 @@ siapa pun dan tidak bisa ditarik kembali, dan begitu privat lagi Actions tetap d
 lagi hanya pembenahan di GitHub → Settings → Billing and plans (langganan berbayar yang gagal dibayar dibatalkan, atau jatah
 gratis 2.000 menit/bulan repo privat dihitung ulang bulan berikutnya). Pekerjaan koin tetap jalan tanpa membuka repo:
 pembatalan voucher lewat OpenSea oleh pemilik, DEX & kontrak lewat halaman tanda tangan, axto.dev dari repo publik `axtodev`.
+
+> Sudah sy buka repo coinaxto
+
+Hasil 16 Des setelah `coinaxto` publik: workflow berjalan lagi (publik = gratis). Uji simulasi `koin-batal-opensea.yml`
+(run 49859181749) melaporkan kunci wallet penjual **tidak ada** di secret repo `coinaxto` → pembatalan tetap tidak bisa
+ditandatangani dari repo; pemilik membatalkan sendiri lewat OpenSea (atau memasang secret itu sendiri). Selama publik, cabang
+utama dibersihkan (PR #12, digabung): modul NOWPayments lama, skrip penerbitan voucher + metadata voucher (memuat alamat wallet)
+dihapus, alamat bank di uji kontrak diganti alamat uji; uji root 7/7 lulus; run deploy berikutnya sukses. Riwayat git lama
+tetap terlihat selama repo publik (tidak bisa dihapus tanpa menulis ulang riwayat). Saran: kembalikan `coinaxto` ke privat.
