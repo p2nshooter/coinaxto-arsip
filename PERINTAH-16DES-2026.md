@@ -220,3 +220,30 @@ Penjualan oleh pemegang juga menurunkan harga secepat itu.
 
 Menggantikan §6 („kontrak token tidak bisa mencetak koin baru“) dan tabel §7 (langkah 2–5 untuk token lama) — keduanya untuk
 kontrak lama yang ditinggalkan.
+
+## 10. AXTO resmi di DEX — 17 Des 2026 (run `koin-dex.yml` 49870912867, uji = 0)
+
+Pemilik mengirim 10,04 USDC (Base) dari wallet Liquidity ke wallet gas toko (jalur B), lalu peluncuran dijalankan:
+- **Token AXTO baru: `0xa9c94851F7eF17217326287DC7827966e4d14d55`** (Base) — Sourcify `exact_match`; suplai 100 jt; owner =
+  Treasury; tidak ada pengumuman tambah suplai.
+- **Kolam Uniswap v3 USDC/AXTO 1 %: `0x287091682AB00C0bD59099Fb1f1f2EfD8132eD99`** — 10 USDC + 10.000.000 AXTO, harga awal
+  1 AXTO = $0,000001; posisi LP #6938779 dipegang Treasury.
+- Treasury memegang 90.000.000 AXTO (50 jt bagian tetap pemilik + 40 jt cadangan likuiditas); wallet gas 0 AXTO.
+- Gas terpakai 0,0000413 ETH dari wallet gas (sisa 0,00122624 ETH, 0,040041 USDC sisa pembulatan, nonce 141).
+- Diperiksa ulang langsung di rantai sesudahnya: semua angka di atas cocok. Log workflow hanya memuat alamat kontrak.
+- Tautan: Uniswap `https://app.uniswap.org/swap?chain=base&inputCurrency=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&outputCurrency=0xa9c94851F7eF17217326287DC7827966e4d14d55`
+  · DexScreener `https://dexscreener.com/base/0x287091682AB00C0bD59099Fb1f1f2EfD8132eD99`
+  · BaseScan `https://basescan.org/token/0xa9c94851F7eF17217326287DC7827966e4d14d55`.
+- Kontrak AXTO lama `0x94b13b96688Ee1Db0ae72EEaD896235bB42246ac` ditinggalkan (tidak pernah diperdagangkan).
+
+## 11. Pesan pemilik 17 Des 2026 (apa adanya)
+
+> Karena skrg semuanya terbuka, jgn lupa pindahkan semua ke database yg ga mampu dan sangat sulit bisa di ketahui hacker
+
+> Sudah sy pindahkan saldo nya ke gas wallet toko, jgn lupa kerjakan juga situs axto.dev dan semua contract nya di situs cabang axto
+
+Pemeriksaan keamanan `coinaxto` (publik sejak 16 Des), 17 Des: seluruh riwayat (42 commit, semua cabang) dipindai — **tidak ada
+kunci privat maupun frasa pemulihan**, hanya nama secret dan frasa uji standar. Ujung cabang utama hanya memuat alamat kontrak
+dan alamat uji. Riwayat lama masih memuat 4 alamat wallet (Treasury, wallet gas toko, MetaMask pemilik, alamat bakar) dan modul
+lama — riwayat di GitHub tidak bisa dibersihkan tuntas (ref PR menyimpan commit lama); hanya visibilitas privat yang
+menyembunyikannya.
