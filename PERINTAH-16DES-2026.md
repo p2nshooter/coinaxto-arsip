@@ -143,3 +143,14 @@ Situs live (axto.io, axto.dev) diperiksa 16 Des: tidak ada NOWPayments, staking,
 terdampak. Akibatnya jalur „secret di repo privat“ (rute A) mati sampai tagihan akun GitHub dibereskan pemilik — AI tidak
 membayar apa pun dan tidak menyarankan layanan berbayar. Jalur yang tersisa: pemilik menandatangani sendiri (rute B: halaman
 tanda tangan / OpenSea / aplikasi wallet).
+
+> Repo apa yg private biar sy buka dulu, tp pastikan tetap berjalan walaupun di private lg
+
+Jawaban 16 Des: repo privat = `coinaxto` (satu-satunya yang punya workflow, 5 buah) + `coinaxto-arsip`, `axto-arsip`,
+`arsip-umum` (tanpa workflow, tidak terdampak, wajib tetap privat). Penolakan GitHub sudah muncul sejak 8 Des 03.43 UTC
+(run admin-2FA) dan berlaku untuk repo privat di akun pemilik; run 8 Des 04.27–05.13 sempat berjalan, 9 Des dan 16 Des
+ditolak lagi. Saran: `coinaxto` **tidak dibuka** — isi dan riwayatnya (alamat wallet penjual, cara kerja koin) bisa disalin
+siapa pun dan tidak bisa ditarik kembali, dan begitu privat lagi Actions tetap ditolak. Yang membuat repo privat berjalan
+lagi hanya pembenahan di GitHub → Settings → Billing and plans (langganan berbayar yang gagal dibayar dibatalkan, atau jatah
+gratis 2.000 menit/bulan repo privat dihitung ulang bulan berikutnya). Pekerjaan koin tetap jalan tanpa membuka repo:
+pembatalan voucher lewat OpenSea oleh pemilik, DEX & kontrak lewat halaman tanda tangan, axto.dev dari repo publik `axtodev`.
