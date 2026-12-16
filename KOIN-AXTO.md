@@ -1,5 +1,10 @@
 # AXTO Coin (coinaxto) — aturan & alamat. Baca sebelum mengubah apa pun soal koin.
 
+> **16 Des 2026: perintah terbaru ada di `PERINTAH-16DES-2026.md`** — penjualan voucher di OpenSea dibatalkan, AXTO masuk DEX
+> (10 jt AXTO + 10 USDC, 1 AXTO = $0,000001), peran alamat baru (Treasury 90 jt, Liquidity 10 jt, Revenue, Burn, Buyback, Owner),
+> AXTO untuk beli NFT di situs cabang (bukan axto.io / axto.my.id), axto.dev situs utama koin. Berkas alamat pemilik:
+> `AXTO_COIN_ADDRESS_16DES.txt`; logo: `logo-asli/`.
+>
 > **8 Des 2026: aturan sementara yang baru ada di `ATURAN-SEMENTARA.md`** (presale lewat wallet & axto.dev saja, penjualan
 > OpenSea dibatalkan). Isi di bawah adalah aturan kontrak voucher lama, tetap berlaku bagi pembeli lama.
 

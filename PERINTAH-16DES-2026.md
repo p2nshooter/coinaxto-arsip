@@ -1,0 +1,116 @@
+# AXTO Coin — perintah pemilik 16 Des 2026: masuk DEX, peran alamat baru, koin untuk NFT cabang, axto.dev
+
+Berkas PRIVAT. Menggantikan bagian yang bertentangan di `ATURAN-SEMENTARA.md` (8 Des). Alamat wallet, pembagian dana dan
+rincian internal di sini **tidak pernah** ditulis ke repo publik (`axtodev`, `axto`, …), log workflow publik, atau situs.
+
+## 1. Pesan pemilik (apa adanya)
+
+> Tolong kerjakan ini dulu
+> Tlg batalkan contract 50jt axto coin yg ada di opensea, sy sudah mau mulai masuk dex.. Ambil gas fee pembatalanya dari
+> address gas.
+> Supply 100 Juta
+> Listing Dex 10M pairing USDC $10, tolong di hitung berarti 1 axto berapa sen usdc
+>
+> Coin Axto bisa di gunakan untuk pembelian NFT di website cabang axto tapi tidak bisa di gunakan di axto.io & axto.my.id
+>
+> Tolong jadikan axto.dev menjadi website utama informasi coin axto.
+>
+> Untuk pembangunan cabang NFT axto.io & axto.my.id ikutin aturan terbaru nya, dan baca file yg sy kirim ini, masukin ke
+> arsip Coin axto dan kerjakan segera.
+>
+> Untuk cabang axto tetap ada NFT partner di masing2 cabang, dengan perjanjian hanya berlaku di website nya masing2, buatkan
+> portal admin dan member setiap dan portal member husus diseluruh cabang ntuk partner termasuk website axto
+>
+> Tolong gunakan logo2 ini untuk masing2 kebutuhan yg ideal, bikinin juga yg transparan untuk upload ke dex. ..
+>
+> Skrg batalkan dulu listing Coin axto di opensea, lalu bagi ke kedua Address Treasury dan liquide, lalu tolong anda yg
+> masukan ke dex karena sy ga ngerti, sudah sy masukan saldo $10 usdc di address liquide
+>
+> DEX AXTO/USDC:
+> 10.000.000 AXTO
+> 10 USDC
+> Harga awal berdasarkan rasio pool: 1 AXTO = $0,000001 (0,0001 sen dolar).
+>
+> Tolong bikin website axto.dev yg dynaimic page... Jgn bongkar rahasia perusahaan, jgn tampilkan yg sensitif, jgn terlalu
+> fulgar, transparan tp tidak fulgar, karena berbahaya
+
+Lampiran pesan: berkas `AXTO_COIN_ADDRESS_.txt` (disimpan apa adanya: `AXTO_COIN_ADDRESS_16DES.txt`), tiga logo koin
+(`logo-asli/axto-koin-1-teks.png`, `-2-hitam.png`, `-3-biru.png`) dan dua tangkapan layar catatan pemilik
+(`logo-asli/catatan-utility-token.jpg`: „AXTO — Digital Utility Token … Base · ERC-20 · 100,000,000 AXTO · Vision: Connect
+creativity, technology, and digital ownership through one ecosystem“; `logo-asli/catatan-jaringan.jpg`: Base jaringan utama;
+Ethereum, BNB Chain, Arbitrum ekspansi masa depan).
+
+## 2. Peran alamat (berkas pemilik 16 Des) — dibanding label 8 Des
+
+| Peran 16 Des | Alamat (Base) | Label 8 Des | Saldo AXTO 16 Des |
+|---|---|---|---|
+| Treasury — menyimpan 90 jt AXTO; juga **owner kontrak token** | 0x6918A3C9a58E71B3bca993e8cDD2630D2DDB6469 | Bank Axto 50M | 20.000.000 |
+| Liquidity — 10 jt AXTO + 10 USDC untuk pasangan DEX | 0x114aa45B77f06C07B6Ee0aB03F89FAdaCDc6614C | Bank Presale 50M | 20.000.000 (+10,04 USDC, 0,0016 ETH) |
+| Revenue — menerima fee marketplace | 0xeef8b1c3BDE202A77Fe3B24d1f43EbA10498a94c | Team Hold 5 Thn | 30.000.000 |
+| Burn | 0x61A0CD9c14EDF48948E39144cc5d8aB4e8A17c62 | Payment OWNER 50% | 30.000.000 |
+| Penjual / Creator / Owner — 40 % bila dibayar AXTO | 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4 | Payment & Buyback | 0 |
+| Owner penerima USDC/ETH (+ fee platform 1 %) | 0xada4eA05E6a1d5A4843f7e16bAe24cF12271B11D | — | 0 |
+| Buyback USDC/ETH & AXTO 50 % | 0x039E67d5203802e57ED9a9B46555CDC79C87d7c5 | — | 0 |
+| Marketplace Contract — mengelola pembayaran NFT | **belum ada — dibuat AI** (§5) | — | — |
+| Development (bagian 2 % fee platform) | **belum diberikan pemilik** — sementara ke Treasury | — | — |
+
+Penjual voucher OpenSea (lama): 0xc619…a94b, memegang 50.000.000 voucher `AxtoCoinVoucher` id 1, ETH 0,00127 (cukup untuk gas
+pembatalan ≈ 0,0000006 ETH). „Address gas“ untuk pembatalan = saldo ETH wallet penjual itu sendiri (pembatalan Seaport hanya
+sah bila dikirim pembuat listing).
+
+## 3. Status di rantai 16 Des 2026 (dibaca, tanpa transaksi)
+
+- Token AXTO 0x94b13b96688Ee1Db0ae72EEaD896235bB42246ac: suplai 100.000.000 (tetap; kontrak **tidak punya mint** — „tidak ada
+  mint tambahan, burn, pajak transfer, maupun blacklist“). Owner kontrak = Treasury. `tradingEnabled = false`,
+  `presaleClosed = false`, `sale` belum diisi; terbit 25 Nov 2026.
+- Kunci perdagangan: sebelum `enableTrading()` transfer antar-pengguna ditolak kecuali melibatkan alamat tepercaya.
+  Tepercaya: Treasury, Liquidity, Revenue, Burn, 0x1FE3…6B4. Tidak tepercaya: 0xada4…11D, 0x039E…7c5. Pool DEX tidak
+  tepercaya → **swap di pool akan gagal sampai Treasury menjalankan `closePresale()` lalu `enableTrading()`** (keduanya satu
+  arah, hanya owner = Treasury, Treasury kini 0 ETH → perlu sedikit ETH Base untuk gas).
+- OpenSea `axto-coin`: 1 listing (50.000.000 voucher, 0,006 ETH per voucher), volume 0, pemilik voucher hanya penjual —
+  tidak ada pembeli voucher yang harus dilayani.
+
+## 4. Hitungan DEX (diminta pemilik)
+
+- 10 USDC ÷ 10.000.000 AXTO = **0,000001 USDC per AXTO = 0,0001 sen dolar** (sama dengan hitungan pemilik).
+- 1 USDC = 1.000.000 AXTO. Nilai seluruh suplai pada harga awal = 100.000.000 × $0,000001 = **$100**; nilai pool ≈ $20.
+- Kolam kecil: pembelian 5 USDC sudah menggeser harga ±2,25× (rumus x·y = k). Dicatat apa adanya; keputusan pemilik.
+- Pilihan teknis: Uniswap v3 di Base, pasangan USDC/AXTO (token0 = USDC, token1 = AXTO), fee 1 % (jarak tick 200), rentang
+  penuh −887200…887200, harga awal sqrtPriceX96 = 10⁹ × 2⁹⁶ = 79228162514264337593543950336000000000 (rasio mentah 10¹⁸).
+  Posisi LP (NFT Uniswap) diterima wallet Liquidity.
+
+## 5. Aturan pembayaran NFT dengan koin (situs cabang) — teks berkas + tafsiran kerja
+
+- Harga NFT tetap dalam USDC. Pembayaran ETH dan AXTO mengikuti harga USDC itu (kurs AXTO dari pool DEX).
+- AXTO **hanya** untuk NFT di situs cabang; tidak berlaku di axto.io dan axto.my.id.
+- Dibayar **AXTO**: 50 % → Buyback 0x039E…7c5 · 40 % → Creator/Owner 0x1FE3…6B4 · 10 % fee platform: 5 % Treasury/Revenue
+  (Revenue 0xeef8…94c), 2 % Development, 2 % Liquidity Reserve (0x114a…14C), 1 % Burn (0x61A0…c62). Tanpa fee 1 % tambahan.
+  Contoh berkas (10.000 AXTO → 9.000 creator + 1.000 fee 500/200/200/100) dibaca: bagian penjual 90 % = 50 % cadangan buyback
+  + 40 % creator. **Tafsiran kerja**, dipakai sampai pemilik menyatakan lain.
+- Dibayar **USDC/ETH**: 50 % → Buyback 0x039E…7c5 · 50 % → Owner 0xada4…11D (di dalamnya fee platform 1 %).
+- Buyback 50 % (USDC/ETH & AXTO) di luar royalti creator 2,5 % selamanya pada penjualan ulang; persyaratan buyback berlaku.
+- „Marketplace Contract“: kontrak router pembayaran NFT cabang yang menjalankan pembagian di atas dalam satu transaksi;
+  dibuat AI di `coinaxto` (privat), alamatnya dicatat di portal admin axto.dev.
+
+## 6. axto.dev (repo publik `axtodev`)
+
+- Situs utama informasi AXTO Coin, halaman dinamis. Isi publik: deskripsi utility token, data token (nama, simbol, Base,
+  ERC-20, 100 jt), alamat kontrak token, tautan DEX/BaseScan, logo, catatan risiko. **Tidak tampil**: alamat wallet internal,
+  pembagian dana, rincian bisnis.
+- Portal admin 2FA khusus axto.dev (username & password sama dengan admin axto.io): semua alamat tercatat, pergerakan koin
+  terlihat, riwayat pembelian NFT member dengan AXTO, verifikasi kepemilikan NFT. „Supply bisa ditambahkan dari portal admin“:
+  kontrak token tidak bisa mencetak koin baru — yang bisa diatur dari portal adalah pelepasan koin dari Treasury ke peredaran.
+
+## 7. Urutan eksekusi & penandatangan
+
+| # | Langkah | Penandatangan | Gas |
+|---|---|---|---|
+| 1 | Batalkan listing voucher di OpenSea (`Seaport.cancel`) | wallet penjual (secret `PENJUAL_PRIVATE_KEY`, workflow `koin-batal-opensea.yml` di `coinaxto`) | saldo ETH penjual |
+| 2 | Pool Uniswap v3 USDC/AXTO: buat + isi 10 USDC + 10 jt AXTO | wallet Liquidity | 0,0016 ETH Liquidity |
+| 3 | Sisa 10 jt AXTO Liquidity → Treasury | wallet Liquidity | idem |
+| 4 | Revenue 30 jt → Treasury; Burn 30 jt → Treasury | wallet Revenue, wallet Burn | perlu sedikit ETH masing-masing |
+| 5 | `closePresale()` lalu `enableTrading()` (perdagangan terbuka) | wallet Treasury (owner token) | perlu sedikit ETH |
+
+AI tidak memegang kunci wallet Treasury, Liquidity, Revenue maupun Burn: langkah 2–5 ditandatangani pemilik dari halaman
+tanda tangan sekali klik (parameter tetap, sudah diuji di salinan rantai Base) atau lewat secret di repo privat `coinaxto`
+bila pemilik memasangnya sendiri.
