@@ -394,3 +394,23 @@ Jawaban (aman untuk repo publik — tanpa alamat, nama secret, atau rincian inte
 - Sesudahnya total tercetak = 200 jt = batas. Tidak ada cetak lagi selamanya, dan koin yang dibakar tidak bisa dicetak ulang.
 - Alat: tab tulis kontrak di penjelajah blok (kode AXTO sudah terverifikasi persis di Sourcify), atau tombol „Tambah suplai“
   di portal admin axto.dev (#86) yang akan dibangun. Transaksi tetap ditandatangani dompet pemilik.
+
+## 18. Pesan pemilik 17 Des 2026 sore (apa adanya) — pengumuman suplai di axto.dev, tambah 100 juta ke Treasury
+
+> „Kasih aja pengumuman supply maximal axto 200M, tambahin di treasury nya 100M lg biar 190M yg d treasury“
+>
+> „Pengumuman di axto.dev“
+>
+> „Kasih aja link nya, nanti sy masuk dr metamask treasury“
+
+Yang dikerjakan (aman untuk repo publik — tanpa alamat dompet, nama secret, atau rincian internal):
+- **https://axto.dev/supply** live 17 Des (axtodev PR #40): pengumuman dua bahasa — batas suplai 200.000.000 AXTO tertulis di
+  kontrak; tambahan 100.000.000 AXTO **seluruhnya ke Treasury** sehingga Treasury memegang 190.000.000; langkah terbuka
+  (umumkan → jeda 7 hari → jalankan); status langsung dari Base (batas, total dicetak, total suplai, sisa, hitung mundur WIB).
+  Menu „📣 Supply 200M“ di semua halaman axto.dev. Tanpa janji harga.
+- Kunci Treasury tidak pernah ada di sistem, jadi tanda tangan pengumuman **hanya dari pemilik**: buka tautan di aplikasi
+  MetaMask (akun Treasury) → Sambungkan → „Umumkan“ → konfirmasi. Tombol mengirim `umumkanTambahSuplai(Treasury, 100 jt)`
+  setelah uji kering; kontrak sendiri menolak dompet selain pemilik. Diuji dengan dompet tiruan: data transaksi benar
+  (penerima = Treasury, jumlah 100.000.000 × 10^18).
+- Hari ke-7: tombol „Jalankan“ di halaman yang sama, boleh ditekan siapa pun → 100 jt dicetak ke Treasury → total tercetak
+  200 jt = batas; tidak ada cetak lagi selamanya. Selama jeda, pemilik masih bisa „Batalkan“.
