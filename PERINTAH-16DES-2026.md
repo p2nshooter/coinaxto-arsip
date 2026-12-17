@@ -346,3 +346,19 @@ akun axto (tambah situs di akun axto, ganti nameserver di registrar `.my.id`). S
 - Tahap: A — wallet 1.1.0 (cek pembaruan, katalog, Jelajah situs cabang, Pasar, tab NFT dari rantai); B — kontrak penjualan
   NFT cabang dengan AXTO (§5, #92) + kontrak lazy mint cabang (arsip axto 13.8) lalu tombol „Beli dengan AXTO“ di wallet
   (1.2.0); syarat B: situs cabang live (zona dipindah) dan uji kontrak lulus. Gas: izin pesan 79.
+
+## 15. Pesan pemilik 17 Des 2026 (apa adanya) — serah-terima ke sesi berikutnya
+
+> Klo ini dah selesai, catat dulu apa yg blm di kerjakan secara detail dan di branch apa, sy mau pindah prompt nya, ini dah
+> kebanyakan, simpan dulu arsip atau foto2/file2 yg di butuhkan
+
+> Lanjiut
+
+Hasil:
+- „Ini“ = AXTO Wallet 1.1.0 (pesan 84) → **live 17 Des**: coinaxto PR #16 digabung (squash `22c8304`), run terbit APK dan
+  katalog hijau. `versi.json` = 1.1.0 / 10100; SHA-256 APK `6bead859d54cc883d554408bc56fa6601d7eeb1c18ba9c4f0db35aac928b3696`;
+  sertifikat tidak berubah; `katalog.json` 200 dengan CORS untuk aplikasi. Pengguna 1.0.0 memperbarui sekali secara manual.
+- Catatan sisa pekerjaan koin, cabang dan PR: `SERAH-TERIMA-17DES-2026.md` (repo ini). axto.io: `axto-arsip/docs-axto/SERAH-TERIMA-17DES-2026.md`.
+  Situs lain: `arsip-umum/SERAH-TERIMA-17DES-2026.md`.
+- **Repo ini dan `coinaxto` sedang publik** (sejak 16 Des ±17.25 UTC). Mulai bagian ini tidak ada lagi alamat wallet, jalur
+  brankas, nama secret atau hash transaksi yang ditulis ke sini sampai pemilik mengembalikannya ke privat.
