@@ -44,17 +44,17 @@ Ethereum, BNB Chain, Arbitrum ekspansi masa depan).
 
 | Peran 16 Des | Alamat (Base) | Label 8 Des | Saldo AXTO 16 Des |
 |---|---|---|---|
-| Treasury — menyimpan 90 jt AXTO; juga **owner kontrak token** | 0x6918A3C9a58E71B3bca993e8cDD2630D2DDB6469 | Bank Axto 50M | 20.000.000 |
-| Liquidity — 10 jt AXTO + 10 USDC untuk pasangan DEX | 0x114aa45B77f06C07B6Ee0aB03F89FAdaCDc6614C | Bank Presale 50M | 20.000.000 (+10,04 USDC, 0,0016 ETH) |
-| Revenue — menerima fee marketplace | 0xeef8b1c3BDE202A77Fe3B24d1f43EbA10498a94c | Team Hold 5 Thn | 30.000.000 |
-| Burn | 0x61A0CD9c14EDF48948E39144cc5d8aB4e8A17c62 | Payment OWNER 50% | 30.000.000 |
-| Penjual / Creator / Owner — 40 % bila dibayar AXTO | 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4 | Payment & Buyback | 0 |
-| Owner penerima USDC/ETH (+ fee platform 1 %) | 0xada4eA05E6a1d5A4843f7e16bAe24cF12271B11D | — | 0 |
-| Buyback USDC/ETH & AXTO 50 % | 0x039E67d5203802e57ED9a9B46555CDC79C87d7c5 | — | 0 |
+| Treasury — menyimpan 90 jt AXTO; juga **owner kontrak token** | ‹dompet Treasury AXTO› | Bank Axto 50M | 20.000.000 |
+| Liquidity — 10 jt AXTO + 10 USDC untuk pasangan DEX | ‹dompet Liquidity AXTO› | Bank Presale 50M | 20.000.000 (+10,04 USDC, 0,0016 ETH) |
+| Revenue — menerima fee marketplace | ‹dompet Revenue AXTO› | Team Hold 5 Thn | 30.000.000 |
+| Burn | ‹dompet „Burn“ AXTO› | Payment OWNER 50% | 30.000.000 |
+| Penjual / Creator / Owner — 40 % bila dibayar AXTO | ‹dompet Creator/Owner koin› | Payment & Buyback | 0 |
+| Owner penerima USDC/ETH (+ fee platform 1 %) | ‹dompet #4 Owner› | — | 0 |
+| Buyback USDC/ETH & AXTO 50 % | ‹dompet #3 BuyBack› | — | 0 |
 | Marketplace Contract — mengelola pembayaran NFT | **belum ada — dibuat AI** (§5) | — | — |
 | Development (bagian 2 % fee platform) | **belum diberikan pemilik** — sementara ke Treasury | — | — |
 
-Penjual voucher OpenSea (lama): 0xc619…a94b, memegang 50.000.000 voucher `AxtoCoinVoucher` id 1, ETH 0,00127 (cukup untuk gas
+Penjual voucher OpenSea (lama): ‹dompet #2 Toko/Museum›, memegang 50.000.000 voucher `AxtoCoinVoucher` id 1, ETH 0,00127 (cukup untuk gas
 pembatalan ≈ 0,0000006 ETH). „Address gas“ untuk pembatalan = saldo ETH wallet penjual itu sendiri (pembatalan Seaport hanya
 sah bila dikirim pembuat listing).
 
@@ -64,7 +64,7 @@ sah bila dikirim pembuat listing).
   mint tambahan, burn, pajak transfer, maupun blacklist“). Owner kontrak = Treasury. `tradingEnabled = false`,
   `presaleClosed = false`, `sale` belum diisi; terbit 25 Nov 2026.
 - Kunci perdagangan: sebelum `enableTrading()` transfer antar-pengguna ditolak kecuali melibatkan alamat tepercaya.
-  Tepercaya: Treasury, Liquidity, Revenue, Burn, 0x1FE3…6B4. Tidak tepercaya: 0xada4…11D, 0x039E…7c5. Pool DEX tidak
+  Tepercaya: Treasury, Liquidity, Revenue, Burn, ‹dompet Creator/Owner koin›. Tidak tepercaya: ‹dompet #4 Owner›, ‹dompet #3 BuyBack›. Pool DEX tidak
   tepercaya → **swap di pool akan gagal sampai Treasury menjalankan `closePresale()` lalu `enableTrading()`** (keduanya satu
   arah, hanya owner = Treasury, Treasury kini 0 ETH → perlu sedikit ETH Base untuk gas).
 - OpenSea `axto-coin`: 1 listing (50.000.000 voucher, 0,006 ETH per voucher), volume 0, pemilik voucher hanya penjual —
@@ -83,11 +83,11 @@ sah bila dikirim pembuat listing).
 
 - Harga NFT tetap dalam USDC. Pembayaran ETH dan AXTO mengikuti harga USDC itu (kurs AXTO dari pool DEX).
 - AXTO **hanya** untuk NFT di situs cabang; tidak berlaku di axto.io dan axto.my.id.
-- Dibayar **AXTO**: 50 % → Buyback 0x039E…7c5 · 40 % → Creator/Owner 0x1FE3…6B4 · 10 % fee platform: 5 % Treasury/Revenue
-  (Revenue 0xeef8…94c), 2 % Development, 2 % Liquidity Reserve (0x114a…14C), 1 % Burn (0x61A0…c62). Tanpa fee 1 % tambahan.
+- Dibayar **AXTO**: 50 % → Buyback ‹dompet #3 BuyBack› · 40 % → Creator/Owner ‹dompet Creator/Owner koin› · 10 % fee platform: 5 % Treasury/Revenue
+  (Revenue ‹dompet Revenue AXTO›), 2 % Development, 2 % Liquidity Reserve (‹dompet Liquidity AXTO›), 1 % Burn (‹dompet „Burn“ AXTO›). Tanpa fee 1 % tambahan.
   Contoh berkas (10.000 AXTO → 9.000 creator + 1.000 fee 500/200/200/100) dibaca: bagian penjual 90 % = 50 % cadangan buyback
   + 40 % creator. **Tafsiran kerja**, dipakai sampai pemilik menyatakan lain.
-- Dibayar **USDC/ETH**: 50 % → Buyback 0x039E…7c5 · 50 % → Owner 0xada4…11D (di dalamnya fee platform 1 %).
+- Dibayar **USDC/ETH**: 50 % → Buyback ‹dompet #3 BuyBack› · 50 % → Owner ‹dompet #4 Owner› (di dalamnya fee platform 1 %).
 - Buyback 50 % (USDC/ETH & AXTO) di luar royalti creator 2,5 % selamanya pada penjualan ulang; persyaratan buyback berlaku.
 - „Marketplace Contract“: kontrak router pembayaran NFT cabang yang menjalankan pembagian di atas dalam satu transaksi;
   dibuat AI di `coinaxto` (privat), alamatnya dicatat di portal admin axto.dev.
@@ -427,3 +427,36 @@ Yang dikerjakan (aman untuk repo publik — tanpa alamat dompet, nama secret, at
   (owner kontrak AXTO dibaca di rantai). Langkah „jalankan“ berjalan otomatis tiap jam: begitu jeda 7 hari lewat, tambahan
   suplai dicetak tanpa perlu menekan tombol. Log publik tanpa alamat dan hash.
 - 100 jt **tidak** masuk seketika: aturan kontrak (jeda 7 hari sejak pengumuman ditandatangani) tidak bisa dilewati siapa pun.
+
+## 20. Pesan pemilik 17 Des 2026 malam (apa adanya; nama secret disamarkan karena repo ini publik)
+
+> Tolong daftarin juga termasuk Coin axto dan logonya ke Website pengajuan: CoinGecko – Request Listing CoinMarketCap –
+> Request Form... Ini sudah Sudah di koneksiin di conector cloude dan sudah ada secret nya jg di GitHub [dua nama secret API
+> CoinMarketCap dan CoinGecko — disamarkan]
+>
+> Silahkan ambil gas fee address yg ada ada, di secret ada 2 secret gas dan saldo jg di beberapa address untuk gas
+>
+> Design axto wallet masih kurang menarik, klo bisa ada tombol Update nya, biar otomatis update jika ada pembaharuan langsung
+> dr setting, bikin se ringan dan sebagus mungkin, untuk saat ini karena di gunakan untuk jual beli NFT jadi setiap pembelian
+> NFT muncul di axto wallet, jika sudah membayar ke anggotaan di auction.my.id maka setiap NFT yg di wallet bisa langsung di
+> listing ke auction.my.id dari wallet axto nya...
+>
+> Seluruh website NFT selain axto.io & axto.my.id bisa melakukan pembelian menggunakan axto Coin, tp untuk sementara pembelian
+> menggunakan axto coin hanya baru buka di nfts.my.id karena harga axto coin masih sangat murah, hanya nfts.my.id yg baru
+> terbuka husus pembelian menggunakan axto coin. Harga NFT di nfts.my.id mulai dari 100 coin sampai dengan 10000 coin, gunakan
+> logika husus agar axto tidak di borong orang dalam satu kali transaksi, gunakan batas maximum atau ada persyaratan husus
+> kepemilikan NFT yg di beli dari website lain agar bisa membeli lebih banyak coin axto
+>
+> Kerjakan dengan cepat, rapih dan teliti ya karena ini menyangkut uang, dan jgn ada rahasia perusahaan yg bocor di repo publik
+> maupun private, simpan di tempat yg lebih aman.
+
+Bagian axto (kontrak 10 aula per situs NFT, axto.my.id) dicatat di arsip axto, butir 105. Tafsiran kerja bagian koin:
+1. **CoinGecko & CoinMarketCap**: formulir pengajuan hanya bisa dikirim pemilik proyek yang masuk ke akunnya (tidak ada API
+   pengajuan; kunci API keduanya hanya untuk membaca data). AI menyiapkan semua isian + logo 200×200 PNG transparan.
+2. **AXTO Wallet**: desain baru yang ringan, tombol **Perbarui** di Pengaturan (memeriksa versi terbaru dan memasangnya),
+   NFT yang dibeli tampil di tab NFT, dan anggota auctions.my.id bisa melelang NFT dari dompet.
+3. **Pembayaran AXTO**: hanya dibuka di nfts.my.id (100–10.000 AXTO per NFT); situs NFT lain menunggu dibuka pemilik; batas
+   per transaksi dan per dompet, batas naik bagi pemegang NFT situs axto lain.
+4. **Kebocoran**: repo arsip ini PUBLIK. Semua alamat dompet di berkas-berkasnya diganti label peran (‹dompet …›); isi asli
+   pindah ke brankas tersegel. Riwayat git lama masih memuat alamat → **pemilik perlu menjadikan repo ini privat**
+   (Settings → General → Danger Zone → Change visibility → Private); AI tidak diizinkan mengubah pengaturan repo.

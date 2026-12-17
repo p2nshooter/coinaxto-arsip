@@ -18,8 +18,8 @@ doge, jualnya nerima nya juga doge … hanya coin axto yg valid proses pembelian
 ## Alamat (Base, 2 Des 2026)
 - Kontrak voucher `AxtoCoinVoucher` (ERC-1155, id 1): **0xA124478Aa32B055c135C59FEF8D680B92d6C81e0**
   (tx terbit 0x685df326c7f38958d028b28a73f686c1523d420a400ea380ace1ea651f17e222, biaya 0,0000224 ETH dari wallet gas).
-- Penjual & pencatat: 0xc619…a94b (kunci di secret GitHub `PENJUAL_PRIVATE_KEY`, 64 hex tanpa 0x seperti MetaMask) — memegang
-  50.000.000 voucher. Owner & royalti 2,5 %: 0x38Cd…3166. Bakar: 0x2896…d5fA. AXTO ERC-20: 0x94b1…46ac (suplai 100 jt).
+- Penjual & pencatat: ‹dompet #2 Toko/Museum› (kunci di secret GitHub `PENJUAL_PRIVATE_KEY`, 64 hex tanpa 0x seperti MetaMask) — memegang
+  50.000.000 voucher. Owner & royalti 2,5 %: ‹dompet #1 Pencetak NFT›. Bakar: 0x2896…d5fA. AXTO ERC-20: 0x94b1…46ac (suplai 100 jt).
 - Oracle: Chainlink ETH/USD Base 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70 · status sequencer Base
   0xBCF85224fc0756B9Fa45aA7892530B47e10b6433 (keduanya diperiksa di rantai sebelum terbit).
 - Metadata: ipfs://bafybeig3w5egl3asb3hhcckcneaqmpxiyd53bmvydbvpfs7uqtr5bqvkra/1.json (+ kontrak.json) · gambar

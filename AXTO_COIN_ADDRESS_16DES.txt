@@ -1,13 +1,13 @@
 Treasury Wallet 
 Menyimpan 90 juta AXTO
 
-0x6918A3C9a58E71B3bca993e8cDD2630D2DDB6469
+‹dompet Treasury AXTO›
 
 ==============================
 Liquidity Wallet AXTO Coin
 Menyediakan 10JT AXTO dan USDC $10 untuk pairing DEX
 
-0x114aa45B77f06C07B6Ee0aB03F89FAdaCDc6614C
+‹dompet Liquidity AXTO›
 ==============================
 Marketplace Contract 
 Mengelola pembayaran NFT
@@ -21,22 +21,22 @@ Verifikasi kepemilikan NFT.
 Revenue Wallet
 Menerima fee marketplace
 
-0xeef8b1c3BDE202A77Fe3B24d1f43EbA10498a94c
+‹dompet Revenue AXTO›
 ==============================
 BURN Coin Axto
 
-0x61A0CD9c14EDF48948E39144cc5d8aB4e8A17c62
+‹dompet „Burn“ AXTO›
 ==============================
 Penjual / Creator / OWNER 
 
 * Jika pembelian menggunakan Coin AXTO maka 40% coin axto di address ini
 { Member Membeli Menggunakan Coin Axto }
 
-0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4
+‹dompet Creator/Owner koin›
 
 * Jika Pembelian Menggunakan USDC atau ETH maka di kirim ke address ini, hitunganya mengikuti buyback yg di peroleh member dan sisanya kirim ke address ini
 
-0xada4eA05E6a1d5A4843f7e16bAe24cF12271B11D
+‹dompet #4 Owner›
 
 ==============================
 BUYBACK USDC - ETH & Coin AXTO nya 50% belum termasuk 2,5% fee creator NFT selamanya jika di jual kembali, persyaratan buyback berlaku. 
@@ -44,7 +44,7 @@ tidak ada fee 1% platform jika pembelian menggunakan Coin axto karena sudah ada.
 
 Jika pembelian menggunakan usdc & ETH tetap ada fee platform 1% yg di kirim ke address owner yg menerima usdc dan eth
 
-0x039E67d5203802e57ED9a9B46555CDC79C87d7c5
+‹dompet #3 BuyBack›
 
 ==============================
 Tolong buatkan seluruh website cabang axto betul2 profesional dan 100% siap transaksi, untuk website cabang

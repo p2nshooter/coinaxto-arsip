@@ -35,14 +35,14 @@ pembagian pembayaran dan bagian owner tidak pernah ditulis ke `axtodev` (publik)
 > Batalkan penjualan lewat Coin axto di opensea, cukup transaksi nya lewat wallet dan axto.dev, ambil gas fee pembatalanya
 > dari saldo ETH yg masih ada
 >
-> Address Bank Axto 50M : 0x6918A3C9a58E71B3bca993e8cDD2630D2DDB6469
-> Address Bank Presale 50M: 0x114aa45B77f06C07B6Ee0aB03F89FAdaCDc6614C
-> Address Team Hold 5 Thn : 0xeef8b1c3BDE202A77Fe3B24d1f43EbA10498a94c
-> Address Payment Axto Coin Make USDC & ETH Jaringan Base : 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4
+> Address Bank Axto 50M : ‹dompet Treasury AXTO›
+> Address Bank Presale 50M: ‹dompet Liquidity AXTO›
+> Address Team Hold 5 Thn : ‹dompet Revenue AXTO›
+> Address Payment Axto Coin Make USDC & ETH Jaringan Base : ‹dompet Creator/Owner koin›
 >
 > Pembayaran langsung di Bagi Ke 2 Address ini
-> Address Buy Back 50% Sebelum Dex : 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4
-> Address Payment OWNER YG 50% NYA : 0x61A0CD9c14EDF48948E39144cc5d8aB4e8A17c62
+> Address Buy Back 50% Sebelum Dex : ‹dompet Creator/Owner koin›
+> Address Payment OWNER YG 50% NYA : ‹dompet „Burn“ AXTO›
 >
 > Syarat BuyBack:
 > 1. BuyBack Hanya berlaku sebelum 18 Bukan [Bulan] sejak awal membeli Coin Axto Community
@@ -55,15 +55,15 @@ pembagian pembayaran dan bagian owner tidak pernah ditulis ke `axtodev` (publik)
 ### Pasokan — 100.000.000 AXTO
 | Bagian | Jumlah | Alamat (Base) | Catatan |
 |---|---|---|---|
-| Presale (diperdagangkan sebelum DEX) | 50.000.000 | Bank Presale 0x114aa45B77f06C07B6Ee0aB03F89FAdaCDc6614C | dijual lewat wallet & axto.dev saja |
-| Reward staking | 50.000.000 | Bank Axto 0x6918A3C9a58E71B3bca993e8cDD2630D2DDB6469 | reward yang dicairkan langsung dibakar; sisa yang tak terpakai → Team |
-| Team (sisa reward) | — | Team Hold 0xeef8b1c3BDE202A77Fe3B24d1f43EbA10498a94c | dilepas bertahap selama 5 tahun |
+| Presale (diperdagangkan sebelum DEX) | 50.000.000 | Bank Presale ‹dompet Liquidity AXTO› | dijual lewat wallet & axto.dev saja |
+| Reward staking | 50.000.000 | Bank Axto ‹dompet Treasury AXTO› | reward yang dicairkan langsung dibakar; sisa yang tak terpakai → Team |
+| Team (sisa reward) | — | Team Hold ‹dompet Revenue AXTO› | dilepas bertahap selama 5 tahun |
 
 ### Pembayaran presale
-- Hanya USDC dan ETH di jaringan Base. Alamat pembayaran: 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4.
+- Hanya USDC dan ETH di jaringan Base. Alamat pembayaran: ‹dompet Creator/Owner koin›.
 - Setiap pembayaran langsung dibagi dua dalam transaksi yang sama:
-  - 50 % → Buyback 0x1FE3c56790Af4acAaf4Db9Bb83F1Bb72F031D6b4 (sama dengan alamat pembayaran — dicatat sesuai teks pemilik);
-  - 50 % → Owner 0x61A0CD9c14EDF48948E39144cc5d8aB4e8A17c62.
+  - 50 % → Buyback ‹dompet Creator/Owner koin› (sama dengan alamat pembayaran — dicatat sesuai teks pemilik);
+  - 50 % → Owner ‹dompet „Burn“ AXTO›.
 - Penjualan AXTO Coin di OpenSea DIBATALKAN; transaksi hanya lewat wallet dan axto.dev. Gas pembatalan diambil dari saldo
   ETH wallet penjual yang masih ada.
 
@@ -110,7 +110,7 @@ Klaim manual setelah member mengisi alamat BTC terlebih dahulu; „tanpa syarat�
 
 ## 3. Tafsiran dan hal yang dicatat untuk pembangunan
 1. „18 Bukan“ dibaca „18 Bulan“.
-2. Alamat pembayaran dan alamat buyback sama (0x1FE3…6B4) — dicatat apa adanya.
+2. Alamat pembayaran dan alamat buyback sama (‹dompet Creator/Owner koin›) — dicatat apa adanya.
 3. Affiliate dibaca sebagai tambahan dari pool reward staking (bukan potongan reward member): maks. 10 + 5 + 8 × 1 = 23 %
    dari reward member, dibayar dari Bank Axto 50M.
 4. Pembakaran: AXTO reward yang dicairkan (ditarik/ditukar USDC) dibakar dari pool reward.
