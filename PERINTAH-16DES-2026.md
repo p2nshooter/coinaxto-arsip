@@ -296,3 +296,53 @@ Tafsiran kerja:
   (QR), tukar USDC/ETH ↔ AXTO lewat kolam Uniswap v3, beli, riwayat, NFT; hanya AXTO dan pasangannya (USDC, ETH) yang tampil.
   Jaringan Base dulu; daftar jaringan dirancang bertahap. Kunci tidak pernah meninggalkan HP. Kode di `coinaxto`
   (`koin-axto/wallet/`), APK dibangun & ditandatangani di CI, unduhan di axto.dev.
+
+## 14. Pesan pemilik 17 Des 2026 (apa adanya) — NFT situs cabang di AXTO Wallet; status peluncuran wallet
+
+> Kerjakan
+
+> Pastiin aja NFT dari web cabang bisa di beli dari wallet nya, bisa di buka dari axto wallet, dan langsung tampil NFT yg di
+> beli nya di wallet. Jd komunitas bisa beli dari situ, klo bisa ada marketplace NFT di situ yg random mewakili setiap website
+> cabang, yg penting jgn berat2, axto wallet bisa up-to-date jika ada penambahan fitur
+
+**Status pesan 82 (17 Des, sudah LIVE):**
+- AXTO Wallet 1.0.0: https://unduh.axto.dev/axto-wallet.apk, salinan tetap `rilis/axto-wallet-1.0.0-82a9510a24fc.apk`, dan
+  `versi.json`. SHA-256 APK `82a9510a24fcdd4d6ef3dd2250b10c42d0f8b387ffeb3ad7cd3a1615bc8b807f`; tanda tangan v2+v3, satu
+  penanda tangan, sertifikat „CN=AXTO Wallet, O=AXTO Coin, C=ID“, SHA-256
+  `8F:C5:1C:98:D3:65:0F:AC:34:C7:59:37:D9:45:0E:5E:C2:92:C3:4C:C1:6A:28:1D:21:ED:C5:D7:68:31:18:2A`.
+  Dibangun & diterbitkan `koin-wallet.yml` (coinaxto PR #15, run 49937472138); log diperiksa: tanpa kunci, sandi, alamat wallet.
+- axto.dev/wallet LIVE (axtodev PR #39, deploy 49938144243): tombol unduh, versi/SHA/sidik jari dari `versi.json`, data
+  rantai, tombol „Tambahkan AXTO ke dompet“ (logo).
+- Catatan kecil: di axto.dev ada galat CORS dari analitik lama `api.ulyah.com/track` (bukan dari halaman wallet).
+
+**Kunci tanda tangan APK — rahasia, hanya dicatat di sini:**
+- PKCS#12 RSA-4096, alias `axto-wallet`, berlaku 36.500 hari, di R2 privat akun axto baru:
+  `axto-vault-data/apk/axto-wallet.p12`; cadangan yang tidak pernah ditimpa: `apk/cadangan/axto-wallet-8fc51c98d3650fac.p12`.
+- Sandi tidak disimpan di mana pun: sandi = HMAC-SHA256(kunci = secret `CLOUDFLARE_API_KEY`, pesan = `axto:APK_KEYSTORE`),
+  heksadesimal; dihitung di CI dan di-mask.
+- Sidik jari sertifikat tidak boleh berubah selamanya: Android menolak pembaruan yang ditandatangani kunci lain.
+- Bila Global API Key Cloudflare akan diganti: sebelum mengganti, unduh `.p12`, buka dengan sandi lama, simpan ulang dengan
+  sandi baru (HMAC dari kunci baru), unggah ke dua lokasi di atas — baru ganti secret. Bila terlanjur: skrip berhenti dan
+  tidak membuat kunci baru; pulihkan dulu dengan kunci lama.
+
+**axto.dev tetap di repo `axtodev`** (menggantikan tafsiran §12 „axtodev berhenti deploy“): pemilik mengisi secret
+Cloudflare di `axtodev`, deploy otomatis dari `main`. Situs cabang NFT tetap dibangun di repo `axto` (§12).
+
+**Temuan 17 Des — zona situs cabang:** 14 domain cabang (nfts, 1th–9th, sweep, acquisition, repay, rebuy `.my.id`) dan
+`axto.my.id` memakai nameserver `liz`+`osmar` (Cloudflare) tanpa rekaman; akun axto (axto.dev, axto.io) memakai `kianchau`+`nora`.
+Jadi zonanya di akun Cloudflare lain → situs cabang belum bisa diterbitkan dari akun axto sampai pemilik memindahkan zona ke
+akun axto (tambah situs di akun axto, ganti nameserver di registrar `.my.id`). Sama dengan butir 13.1 arsip axto.
+
+**Tafsiran kerja pesan 84:**
+- „Bisa dibeli dari wallet“ + „langsung tampil“: pembelian NFT situs cabang di dalam AXTO Wallet (AXTO / USDC / ETH, sesuai
+  §5), NFT hasil beli langsung tampil di tab NFT (dari tanda terima transaksi), NFT yang diterima dari orang lain ditemukan
+  dari log rantai.
+- „Bisa dibuka dari wallet“: situs cabang dan halaman tiap NFT dibuka dari wallet (peramban sistem; wallet tidak memuat situs
+  luar di dalam dirinya demi keamanan kunci).
+- „Marketplace acak mewakili setiap situs cabang“: bagian Pasar NFT di wallet, beberapa NFT acak per situs cabang, dibaca dari
+  katalog ringan `https://unduh.axto.dev/katalog.json` (data saja, beberapa KB, disimpan sementara di HP).
+- „Up-to-date“: (1) wallet memeriksa `versi.json` dan menawarkan pembaruan APK (kunci sama → data tetap); (2) situs, koleksi
+  dan isi Pasar baru datang lewat katalog tanpa pasang ulang.
+- Tahap: A — wallet 1.1.0 (cek pembaruan, katalog, Jelajah situs cabang, Pasar, tab NFT dari rantai); B — kontrak penjualan
+  NFT cabang dengan AXTO (§5, #92) + kontrak lazy mint cabang (arsip axto 13.8) lalu tombol „Beli dengan AXTO“ di wallet
+  (1.2.0); syarat B: situs cabang live (zona dipindah) dan uji kontrak lulus. Gas: izin pesan 79.
