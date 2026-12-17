@@ -362,3 +362,18 @@ Hasil:
   Situs lain: `arsip-umum/SERAH-TERIMA-17DES-2026.md`.
 - **Repo ini dan `coinaxto` sedang publik** (sejak 16 Des ±17.25 UTC). Mulai bagian ini tidak ada lagi alamat wallet, jalur
   brankas, nama secret atau hash transaksi yang ditulis ke sini sampai pemilik mengembalikannya ke privat.
+
+## 16. Pesan pemilik 17 Des 2026 siang (apa adanya) — admin AXTO Wallet dan portal admin axto.dev; gambar tak terpakai
+
+> Untuk gambar2 yg sudah tidak di gunakan, di buang aja, biar ga jadi beban database,
+
+> Untuk apk axto wallet, apakah ada adminya, trus biar sy bisa masuk ke portal admin axto.dev dan axto wallet gmn caranya
+
+Jawaban dan rencana (repo ini publik — tanpa alamat, nama secret, atau rincian internal):
+- **AXTO Wallet tidak punya admin di dalam aplikasi**, dan memang tidak boleh punya: kunci rahasia setiap pengguna hanya ada di
+  ponselnya sendiri, sehingga tidak ada siapa pun — termasuk admin — yang bisa melihat kunci atau memindahkan koin pengguna.
+  Yang dikelola pemilik adalah isi aplikasi: katalog situs cabang dan Pasar NFT, versi pembaruan, dan pengumuman.
+- **Portal admin axto.dev belum dibangun** (butir #86). Rencana sesuai pesan 16 Des: masuk dengan akun admin axto.io (email +
+  kata sandi + kode 2FA dari aplikasi autentikator); isi katalog, versi dan pengumuman AXTO Wallet dikelola dari portal itu.
+  Tindakan yang menyentuh rantai (mis. menambah suplai) tetap ditandatangani dari dompet pemilik, bukan oleh portal.
+- Gambar yang tidak dipakai lagi dibuang dari penyimpanan semua situs (rincian axto.io di `axto-arsip`).
