@@ -28,9 +28,11 @@ cara tambah supply nya dll, tp tahan di owner 50% dari supply“. Angka di bawah
 
 1. **Permintaan nyata** — NFT di situs cabang bisa dibayar AXTO tanpa fee platform 1 % (aturan pemilik). Pembeli harus
    membeli AXTO di DEX dulu → tekanan beli setiap ada penjualan NFT.
-2. **Pembakaran nyata** — bagian Burn (1 % dari harga NFT yang dibayar AXTO) dikirim ke `0x000000000000000000000000000000000000dEaD`
-   langsung oleh Marketplace Contract: tidak bisa diambil siapa pun, publik bisa memeriksanya. Catatan: alamat „Burn“ di berkas
-   pemilik adalah dompet biasa yang masih bisa mengirim koin — koin di sana belum terbakar dan tidak boleh disebut terbakar.
+2. **Bagian Burn** — 1 % dari harga NFT yang dibayar AXTO. Pembaruan 17 Des: kontrak aula situs NFT (AxtoAula) mengirimnya ke
+   ‹dompet Burn› milik pemilik, sesuai alamat di berkas pemilik (§5) — pilihan yang masih bisa diubah, bukan 0x…dEaD yang tidak
+   bisa ditarik kembali. Koin di dompet itu **belum terbakar dan tidak boleh disebut terbakar** sampai pemilik memanggil
+   `burn()` dari dompet itu (AXTO memakai ERC20Burnable: suplai total benar-benar turun, lebih bersih untuk CoinGecko/CMC
+   daripada mengirim ke 0x…dEaD). Pemilik bisa mengganti penerima kapan saja dengan `aturPembagian` di setiap aula.
 3. **Likuiditas makin dalam** — bagian Liquidity Reserve (2 %) ditambahkan ke kolam DEX → harga lebih stabil, pembeli besar
    bisa masuk tanpa harga melonjak liar.
 4. **Opsi pemilik: buyback & burn dari pendapatan USDC/ETH** — sebagian pendapatan membeli AXTO di kolam lalu membakarnya
@@ -41,9 +43,14 @@ cara tambah supply nya dll, tp tahan di owner 50% dari supply“. Angka di bawah
 ## 3. Pembagian pembayaran NFT cabang
 
 Sesuai `PERINTAH-16DES-2026.md` §5 (tafsiran kerja): dibayar AXTO → 50 % Buyback, 40 % Creator/Owner, 10 % fee platform
-(5 % Treasury/Revenue, 2 % Development, 2 % Liquidity Reserve, 1 % Burn ke 0x…dEaD); dibayar USDC/ETH → 50 % Buyback, 50 % Owner
+(5 % Treasury/Revenue, 2 % Development, 2 % Liquidity Reserve, 1 % Burn — di kontrak aula: ‹dompet Burn›, lihat §2 no. 2); dibayar USDC/ETH → 50 % Buyback, 50 % Owner
 (di dalamnya fee platform 1 %). Harga tetap USDC; kurs AXTO dari kolam DEX (rata-rata waktu, tahan manipulasi sesaat), kurs
 ETH dari Chainlink.
+
+Pembaruan 17 Des — **kontrak aula situs NFT (AxtoAula, nfts.my.id dan 1th–9th.my.id)**: harga tetap dalam AXTO (100–10.000
+AXTO per nomor, tanpa kurs), dibayar langsung oleh pembeli dan dibagi kontrak saat itu juga: 50 % ‹dompet BuyBack›, 40 %
+‹dompet Creator›, 5 % ‹dompet Revenue›, 2 % Development → ‹dompet Treasury› (sementara, belum ada dompet Development), 2 %
+‹dompet Liquidity›, 1 % ‹dompet Burn›. Admin setiap aula = ‹dompet Owner›; pembagian bisa diubah dengan `aturPembagian`.
 
 ## 4. Tambah suplai
 

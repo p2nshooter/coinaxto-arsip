@@ -460,3 +460,14 @@ Bagian axto (kontrak 10 aula per situs NFT, axto.my.id) dicatat di arsip axto, b
 4. **Kebocoran**: repo arsip ini PUBLIK. Semua alamat dompet di berkas-berkasnya diganti label peran (‹dompet …›); isi asli
    pindah ke brankas tersegel. Riwayat git lama masih memuat alamat → **pemilik perlu menjadikan repo ini privat**
    (Settings → General → Danger Zone → Change visibility → Private); AI tidak diizinkan mengubah pengaturan repo.
+
+## 21. Pesan pemilik 17 Des 2026 malam (apa adanya) — urutan: kontrak axto, lalu CoinGecko/CoinMarketCap, lalu sisa pekerjaan
+
+> Klo kontrak adres axto sudah Live semua, daftarkan dulu ke koingecko dan coinmarketcap, jika sudah selesai kerjakan semua yg
+> tertinggal dulu sebelum masuk focus ke coin axto beserta website pendukungnya
+
+Tafsiran kerja (bagian axto dicatat di arsip axto, butir 108–110):
+1. Setelah semua kontrak NFT axto live, **pengajuan AXTO ke CoinGecko dan CoinMarketCap** dikerjakan lebih dulu: AI
+   menyiapkan isian lengkap (kontrak, jaringan Base, kolam DEX, situs, logo 200×200 PNG transparan, suplai) — formulir hanya
+   bisa dikirim pemilik dari akunnya (§20 no. 1).
+2. Lalu semua pekerjaan yang tertinggal (axto lebih dulu), baru fokus koin AXTO dan situs pendukungnya (axto.dev, AXTO Wallet).
