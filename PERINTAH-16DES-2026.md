@@ -414,3 +414,16 @@ Yang dikerjakan (aman untuk repo publik — tanpa alamat dompet, nama secret, at
   (penerima = Treasury, jumlah 100.000.000 × 10^18).
 - Hari ke-7: tombol „Jalankan“ di halaman yang sama, boleh ditekan siapa pun → 100 jt dicetak ke Treasury → total tercetak
   200 jt = batas; tidak ada cetak lagi selamanya. Selama jeda, pemilik masih bisa „Batalkan“.
+
+## 19. Pesan pemilik 17 Des 2026 sore (apa adanya) — gas Treasury, 100 juta belum masuk
+
+> „Link nya mana“
+>
+> „Kok g ada gas yg muncul, d treasury jg blm masuk yg 100M nya“
+
+- Penyebab: Treasury belum punya ETH di jaringan Base (belum pernah bertransaksi), jadi MetaMask tidak bisa membayar gas tanda
+  tangan pengumuman. Belum ada pengumuman di rantai.
+- Perbaikan (coinaxto PR #17): workflow `koin-suplai.yml` langkah „gas“ mengirim 0,0002 ETH dari wallet gas toko ke Treasury
+  (owner kontrak AXTO dibaca di rantai). Langkah „jalankan“ berjalan otomatis tiap jam: begitu jeda 7 hari lewat, tambahan
+  suplai dicetak tanpa perlu menekan tombol. Log publik tanpa alamat dan hash.
+- 100 jt **tidak** masuk seketika: aturan kontrak (jeda 7 hari sejak pengumuman ditandatangani) tidak bisa dilewati siapa pun.
