@@ -377,3 +377,20 @@ Jawaban dan rencana (repo ini publik — tanpa alamat, nama secret, atau rincian
   kata sandi + kode 2FA dari aplikasi autentikator); isi katalog, versi dan pengumuman AXTO Wallet dikelola dari portal itu.
   Tindakan yang menyentuh rantai (mis. menambah suplai) tetap ditandatangani dari dompet pemilik, bukan oleh portal.
 - Gambar yang tidak dipakai lagi dibuang dari penyimpanan semua situs (rincian axto.io di `axto-arsip`).
+
+## 17. Pesan pemilik 17 Des 2026 sore (apa adanya) — tambah suplai AXTO 100 juta
+
+> „Supply maximal 200M kan ya axto, cara nambahin 100M lg gmn nanti sy“
+
+Jawaban (aman untuk repo publik — tanpa alamat, nama secret, atau rincian internal):
+- Benar. Batas seluruh AXTO yang **pernah** dicetak adalah 200.000.000. Batas ini tertulis di kontrak dan tidak bisa diubah
+  siapa pun. Saat ini tercetak 100.000.000, jadi ruang yang tersisa tepat 100.000.000.
+- Cara menambah, hanya dari dompet owner kontrak (Treasury pemilik):
+  1. `umumkanTambahSuplai(penerima, 100000000 × 10^18)`: pengumuman terbuka di rantai, bisa dilihat semua pemegang.
+  2. Tunggu 7 hari.
+  3. `jalankanTambahSuplai()`: boleh dijalankan siapa pun. 50 jt otomatis masuk ke Treasury dan 50 jt ke `penerima`.
+     Bila penerimanya Treasury sendiri, seluruh 100 jt masuk ke Treasury.
+  4. Sebelum langkah 3, pengumuman bisa dibatalkan dengan `batalkanTambahSuplai()`.
+- Sesudahnya total tercetak = 200 jt = batas. Tidak ada cetak lagi selamanya, dan koin yang dibakar tidak bisa dicetak ulang.
+- Alat: tab tulis kontrak di penjelajah blok (kode AXTO sudah terverifikasi persis di Sourcify), atau tombol „Tambah suplai“
+  di portal admin axto.dev (#86) yang akan dibangun. Transaksi tetap ditandatangani dompet pemilik.
