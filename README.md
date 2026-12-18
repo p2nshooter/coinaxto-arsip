@@ -9,6 +9,7 @@ Pemilik, 8 Des 2026: repo `coinaxto` khusus bisnis AXTO Coin dan kini publik; ca
 | Berkas | Isi |
 |---|---|
 | `SERAH-TERIMA-17DES-2026.md` | **serah-terima 17 Des 2026**: keadaan live (AXTO Wallet 1.1.0, katalog), peta cabang dan PR, sisa pekerjaan koin berurutan |
+| `PENDAFTARAN-CMC-COINGECKO-18DES-2026.md` | **pengajuan CoinGecko dan CoinMarketCap**: syarat yang diperiksa 18 Des, langkah pemilik, isian siap tempel; logo 200×200 dan 64×64 di `pengajuan/` |
 | `PERINTAH-16DES-2026.md` | **perintah terbaru (16 Des 2026)**: batal listing voucher OpenSea, DEX AXTO/USDC (10 jt + 10 USDC), peran alamat baru, AXTO untuk NFT situs cabang, axto.dev situs utama + portal admin 2FA, urutan eksekusi & penandatangan |
 | `TOKENOMIKA-AXTO.md` | rancangan logika kontrak (16 Des): batas jujur harga DEX, mesin kenaikan yang sah, tambah suplai (kontrak baru sebelum DEX), 50 % pemilik terkunci, janji lama yang dicabut |
 | `AXTO_COIN_ADDRESS_16DES.txt` | berkas alamat & aturan pembagian dari pemilik, apa adanya |

@@ -471,3 +471,13 @@ Tafsiran kerja (bagian axto dicatat di arsip axto, butir 108–110):
    menyiapkan isian lengkap (kontrak, jaringan Base, kolam DEX, situs, logo 200×200 PNG transparan, suplai) — formulir hanya
    bisa dikirim pemilik dari akunnya (§20 no. 1).
 2. Lalu semua pekerjaan yang tertinggal (axto lebih dulu), baru fokus koin AXTO dan situs pendukungnya (axto.dev, AXTO Wallet).
+
+## 22. Pesan pemilik 18 Des 2026 (apa adanya) — daftarkan AXTO ke CoinMarketCap dan CoinGecko
+
+> Bantu daftarin axto Coin ke coinmaeketchap dan coingecho, secretnya sudah ada di GitHub repo coinaxto
+
+Pesan lewat aplikasi Claude (obrolan), bukan sesi kode. Jawaban dan hasil (aman untuk repo publik — tanpa alamat dompet, nama secret, atau rincian internal):
+- Lanjutan §20 no. 1 dan §21. Formulir CoinGecko (Partners Platform → Request & Listing → New Coin/Token Listing) dan CoinMarketCap (Request Form) hanya bisa dikirim pemilik dari akunnya: perlu akun, email proyek, dan untuk CoinGecko pos verifikasi dari akun sosial resmi. Tidak ada API pengajuan; kedua kunci API hanya membaca data, jadi tidak dipakai untuk mendaftar.
+- Diperiksa 18 Des ±02.55 UTC — **belum siap dikirim**: AXTO belum terlacak GeckoTerminal/DexScreener, kolam 10 jt AXTO + 10 USDC (≈ $20) tanpa volume, situs belum menjelaskan koin, belum ada akun sosial resmi. CoinGecko menolak otomatis tanpa data perdagangan dan menandai pengiriman berulang sebagai spam, jadi kirim sekali saja setelah syaratnya ✔.
+- Disiapkan: `PENDAFTARAN-CMC-COINGECKO-18DES-2026.md` (syarat, langkah, isian siap tempel) dan logo transparan di `pengajuan/` (200×200 dan 64×64).
+- Hanya jalur gratis (aturan tetap): Fast Pass CoinGecko ($1.000) dan CMC Priority tidak dipakai.
